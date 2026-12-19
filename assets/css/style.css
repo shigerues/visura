@@ -112,11 +112,12 @@ h1{font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:-.02em}
 .pager a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 #catalog.loading{opacity:.5;transition:opacity .15s}
 
-/* ===== Strip foto terbaru ===== */
+/* ===== Strip foto & video terbaru ===== */
 .strip-row{display:flex;gap:.9rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x proximity}
-.strip-item{position:relative;flex:0 0 220px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;scroll-snap-align:start;color:#fff;text-decoration:none}
-.strip-item img{width:100%;height:100%;object-fit:cover}
-.strip-item span{position:absolute;inset:auto 0 0 0;padding:1.6rem .8rem .7rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600;font-size:.9rem}
+.strip-item{position:relative;flex:0 0 220px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;scroll-snap-align:start;color:#fff;text-decoration:none;background:#10202b;isolation:isolate;transform:translateZ(0)}
+.strip-item img,.strip-item video{width:100%;height:100%;object-fit:cover;display:block}
+.strip-item span{position:absolute;inset:auto 0 0 0;z-index:2;padding:1.6rem .8rem .7rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600;font-size:.9rem}
+.strip-item em.strip-badge{position:absolute;top:.6rem;right:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;background:rgba(18,48,61,.82);border:1px solid rgba(255,255,255,.22);color:#fff;font-style:normal;font-size:.72rem;font-weight:600;line-height:1.2;letter-spacing:.01em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none;transition:background .25s,border-color .25s}
 
 /* ===== Detail & galeri ===== */
 .back{text-decoration:none;display:inline-block;margin-bottom:1rem}
@@ -193,18 +194,20 @@ body{display:flex;flex-direction:column;min-height:100vh}
   .auth-points{display:none}
   .auth-form{padding:1.8rem 1.4rem}
 }
-/*===== Strip foto interaktif ===== */
+
+/*===== Strip foto & video interaktif ===== */
 .strip-row{padding:.6rem .3rem 1rem}   /* ruang agar kartu yang naik tidak terpotong */
 .strip-item{transition:transform .3s,box-shadow .3s}
-.strip-item img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.strip-item img,.strip-item video{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .strip-item span{transition:padding .3s,background .3s}
 
 .strip-item:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(16,40,56,.28)}
-.strip-item:hover img{transform:scale(1.12)}
+.strip-item:hover img,.strip-item:hover video{transform:scale(1.12)}
 .strip-item:hover span{padding-bottom:1.1rem;background:linear-gradient(transparent,rgba(8,20,30,.92))}
+.strip-item:hover em.strip-badge{background:rgba(18,48,61,.95);border-color:var(--gold)}
 
 /* sorotan emas tipis di tepi saat disorot */
-.strip-item::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid transparent;transition:border-color .3s;pointer-events:none}
+.strip-item::after{content:"";position:absolute;inset:0;z-index:3;border-radius:12px;border:2px solid transparent;transition:border-color .3s;pointer-events:none}
 .strip-item:hover::after{border-color:var(--gold)}
 
 /* ===== Pembaruan: favorit, urutkan, sampul, laporan, peta, profil, admin ===== */
