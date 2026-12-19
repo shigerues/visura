@@ -1,0 +1,3 @@
+# Halaman 404 khusus untuk semua alamat yang tidak ditemukan.
+# Jika nama folder proyek bukan "visura", ganti /visura di bawah ini.
+ErrorDocument 404 /visura/404.php

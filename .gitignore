@@ -1,0 +1,29 @@
+# --- File rahasia & konfigurasi lokal (WAJIB diabaikan) ---
+config.php
+includes/app_key.php
+
+# --- Folder duplikat & backup sementara ---
+visura/
+.visura_backup/
+
+# --- File bantu/perbaikan lokal ---
+buat_admin.php
+fix_must_change_password.php
+patch_must_change_password.php
+
+# --- Berkas sistem operasi & editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# --- Media unggahan pengguna (opsional) ---
+# Hapus tanda "#" di bawah jika TIDAK ingin foto/video unggahan ikut ke GitHub
+# uploads/media/*
+# uploads/thumb/*
+# uploads/video/*
+# uploads/avatar/*
+# uploads/mid/*
+# !uploads/**/.gitkeep
+# !uploads/**/.htaccess
+# !uploads/**/index.html

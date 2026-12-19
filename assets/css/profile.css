@@ -1,0 +1,143 @@
+/* ===== Halaman profil pengguna ===== */
+.pf-hero{background:#fff;border:1px solid #e3eaef;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(16,40,56,.1)}
+.pf-cover{height:150px;position:relative;
+  background:linear-gradient(115deg,rgba(8,60,78,.92) 10%,rgba(8,20,30,.55)),url('../img/bundaran%20HI.jpeg') center/cover}
+.pf-cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),transparent 70%)}
+.pf-hero-body{display:flex;align-items:flex-end;gap:1.3rem;flex-wrap:wrap;padding:0 1.8rem 1.5rem;margin-top:-56px;position:relative}
+.pf-avatar{position:relative;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:3rem;font-weight:800;
+  background:linear-gradient(135deg,hsl(var(--h),55%,46%),hsl(calc(var(--h) + 40),60%,30%));
+  border:5px solid #fff;box-shadow:0 0 0 4px var(--tc),0 12px 28px rgba(16,40,56,.3)}
+.pf-lvl{position:absolute;right:-6px;bottom:-4px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;
+  background:#fff;border:3px solid var(--tc);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pf-id{flex:1;min-width:230px;padding-top:62px}
+.pf-hello{margin:0;color:var(--gold);font-weight:700;font-size:.95rem}
+.pf-id h1{margin:.05rem 0 .5rem;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15}
+.pf-meta{margin:0;display:flex;align-items:center;gap:.5rem .7rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.pf-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .65rem;border-radius:999px;background:#f1f5f8;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--ink)}
+.pf-chip.adm{background:#0f172a;border-color:#0f172a;color:var(--gold)}
+.pf-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding-top:62px}
+.pf-actions .btn{border-radius:999px;padding:.6rem 1.2rem}
+
+/* Statistik */
+.pf-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin-top:1.2rem}
+.pf-stat{background:#fff;border:1px solid #e3eaef;border-radius:16px;padding:1rem .8rem;text-align:center;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 12px rgba(16,40,56,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+a.pf-stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(16,40,56,.13);border-color:var(--accent)}
+.pf-stat i{display:block;font-style:normal;font-size:1.5rem;margin-bottom:.2rem}
+.pf-stat strong{display:block;font-size:1.9rem;line-height:1.1;color:var(--accent)}
+.pf-stat span{font-size:.82rem;color:var(--muted)}
+
+/* Kartu level */
+.pf-level{margin-top:1.2rem;background:#fff;border:1px solid #e3eaef;border-radius:20px;padding:1.5rem 1.6rem;border-left:6px solid var(--tc);
+  box-shadow:0 8px 28px rgba(16,40,56,.08)}
+.pf-lv-top{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+.pf-lv-ic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:2.7rem;flex:none;background:#f5f8fa;border:4px solid var(--tc);
+  box-shadow:0 0 0 7px rgba(0,0,0,.03);transition:transform .3s}
+.pf-level:hover .pf-lv-ic{transform:rotate(-8deg) scale(1.07)}
+.pf-lv-main{flex:1;min-width:240px}
+.pf-lv-label{margin:0;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pf-lv-main h2{margin:.1rem 0 .7rem;font-size:1.75rem;color:var(--tc)}
+.pf-bar{height:14px;border-radius:999px;background:#e8eef2;overflow:hidden}
+.pf-bar i{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,var(--tc),color-mix(in srgb,var(--tc) 60%,#fff));animation:pffill 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pffill{from{width:0}}
+.pf-hint{margin:.55rem 0 0;font-size:.93rem;color:var(--muted)}
+.pf-hint strong{color:var(--ink)}
+.pf-pts{text-align:center;margin-left:auto;padding:.4rem 1.2rem;border-radius:16px;background:#f5f8fa}
+.pf-pts strong{display:block;font-size:2.4rem;line-height:1;color:var(--tc)}
+.pf-pts span{font-size:.82rem;color:var(--muted)}
+
+/* Jalur 7 tingkat */
+.pf-steps{list-style:none;margin:1.5rem 0 1.1rem;padding:.3rem .2rem .6rem;display:flex;justify-content:space-between;gap:.4rem;overflow-x:auto;position:relative}
+.pf-steps::before{content:"";position:absolute;left:34px;right:34px;top:30px;height:3px;background:#e1e8ee;z-index:0}
+.pf-steps li{position:relative;z-index:1;flex:1 0 76px;text-align:center}
+.pf-dot{display:grid;place-items:center;width:52px;height:52px;margin:0 auto .35rem;border-radius:50%;font-size:1.5rem;background:#fff;border:3px solid #d5dee5;transition:transform .2s}
+.pf-sname{display:block;font-size:.72rem;line-height:1.2;font-weight:600;color:var(--muted)}
+.pf-steps li.done .pf-dot{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pf-steps li.now .pf-dot{border-color:var(--c);transform:scale(1.18);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent),0 6px 14px rgba(0,0,0,.15);background:#fff}
+.pf-steps li.now .pf-sname{color:var(--ink);font-weight:800}
+.pf-steps li.lock .pf-dot{filter:grayscale(1);opacity:.5}
+.pf-steps li.lock .pf-sname{opacity:.55}
+.pf-earn{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.pf-earn strong{color:var(--ink);margin-right:.2rem}
+.pf-earn span{background:#f3f7f9;border:1px solid var(--line);border-radius:999px;padding:.15rem .75rem}
+.pf-earn b{color:var(--accent)}
+
+/* Aktivitas */
+.pf-activity{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;margin-top:1.2rem;align-items:start}
+.pf-photos{grid-row:span 2}
+.pf-card{background:#fff;border:1px solid #e3eaef;border-radius:18px;padding:1.2rem 1.3rem;box-shadow:0 2px 12px rgba(16,40,56,.05)}
+.pf-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.pf-card-head h3{margin:0;font-size:1.1rem}
+.pf-card-head a{font-size:.88rem;font-weight:600;text-decoration:none}
+.pf-card-head a:hover{text-decoration:underline}
+.pf-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.pf-thumbs a{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--soft)}
+.pf-thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pf-thumbs a:hover img{transform:scale(1.1)}
+.pf-play{position:absolute;right:.4rem;bottom:.4rem;background:rgba(8,20,30,.75);color:#fff;font-size:.7rem;padding:.1rem .5rem;border-radius:999px}
+.pf-empty{margin:.4rem 0 .2rem;color:var(--muted);font-size:.93rem;padding:1.1rem;text-align:center;border:1.5px dashed var(--line);border-radius:12px;background:#fafcfd}
+.pf-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.pf-list li a{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:10px;text-decoration:none;color:var(--ink);background:#f7fafb;border:1px solid transparent;transition:border-color .2s,background .2s}
+.pf-list li a:hover{border-color:var(--accent);background:#f0f7fa}
+.pf-list small{margin-left:auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
+.pf-heart{color:#e0405a}
+.pf-list.rev li{padding:.6rem .7rem;border-radius:10px;background:#f7fafb}
+.pf-list.rev li a{padding:0;background:none;justify-content:space-between}
+.pf-list.rev li a:hover{background:none;border-color:transparent;color:var(--accent)}
+.pf-list.rev p{margin:.3rem 0 .2rem;color:var(--muted);font-size:.9rem}
+.pf-stars{color:#e6a817;letter-spacing:1px;font-size:.9rem;white-space:nowrap}
+
+/* Pengaturan akun (tab) */
+.pf-settings{margin-top:1.6rem;background:#fff;border:1px solid #e3eaef;border-radius:20px;padding:1.4rem 1.6rem 1.6rem;box-shadow:0 8px 28px rgba(16,40,56,.06)}
+.pf-settings h2{margin:0 0 1rem;font-size:1.25rem}
+.pf-tabs{display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:1.3rem}
+.pf-tabs button{font:inherit;font-weight:600;font-size:.95rem;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:.6rem 1rem;margin-bottom:-1px;cursor:pointer;transition:color .2s,border-color .2s}
+.pf-tabs button:hover{color:var(--accent)}
+.pf-tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.pf-panel{display:none;max-width:560px}
+.pf-panel.on{display:block;animation:pfin .35s ease both}
+@keyframes pfin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-form{padding:0;background:none;border:0;box-shadow:none;margin:0}
+.pf-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.pf-code{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem;font-weight:700;letter-spacing:2px;background:#f3f6f8;border:2px dashed var(--accent);
+  border-radius:10px;padding:14px;margin:10px 0;user-select:all;word-break:break-all}
+
+@media(max-width:900px){
+  .pf-stats{grid-template-columns:repeat(3,1fr)}
+  .pf-activity{grid-template-columns:1fr}
+  .pf-photos{grid-row:auto}
+}
+@media(max-width:600px){
+  .pf-cover{height:120px}
+  .pf-hero-body{padding:0 1.2rem 1.3rem;margin-top:-50px}
+  .pf-avatar{width:100px;height:100px;font-size:2.6rem}
+  .pf-id,.pf-actions{padding-top:0}
+  .pf-id{flex-basis:100%}
+  .pf-stats{grid-template-columns:repeat(2,1fr)}
+  .pf-stat:last-child{grid-column:1/-1}
+  .pf-pts{margin-left:0}
+  .pf-level{padding:1.2rem}
+  .pf-settings{padding:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){.pf-bar i,.pf-panel.on{animation:none}.pf-level:hover .pf-lv-ic{transform:none}}
+
+/* Foto profil */
+.pf-avatar{overflow:visible}
+.pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.pf-cam{position:absolute;left:-2px;bottom:-2px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:#fff;font-size:1.05rem;cursor:pointer;
+  display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s,background .2s}
+.pf-cam:hover{transform:scale(1.12);background:var(--accent-dark,#085469)}
+.pf-ava-edit{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.pf-ava-prev{width:132px;height:132px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:3.4rem;font-weight:800;
+  background:linear-gradient(135deg,hsl(var(--h),55%,46%),hsl(calc(var(--h) + 40),60%,30%));box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line),0 12px 26px rgba(16,40,56,.18)}
+.pf-ava-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-ava-ctrl{flex:1;min-width:240px}
+.pf-drop{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:1rem;border:2px dashed #b9cbd5;border-radius:14px;background:#f7fafb;cursor:pointer;text-align:center;transition:border-color .2s,background .2s}
+.pf-drop:hover{border-color:var(--accent);background:#eef7fa}
+.pf-drop b{color:var(--accent);font-size:1rem}
+.pf-drop small{color:var(--muted)}
+.pf-fname{margin:.6rem 0 .2rem;font-size:.9rem;font-weight:600;color:var(--ink);word-break:break-all}
+.pf-btns .btn[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){.pf-ava-edit{justify-content:center}.pf-cam{left:auto;right:-2px;bottom:46px}}
+.pf-form .pf-drop{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin:0;font-weight:400}
+.pf-drop b,.pf-drop small{display:block}
