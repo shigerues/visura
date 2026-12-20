@@ -302,4 +302,75 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .notfound h1{margin-top:.6rem}
 .nf-search{display:flex;gap:.6rem;max-width:420px;margin:1.4rem auto 0}
 .nf-search input{flex:1;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit}
-.nf-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.nf-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}  
+
+/* ===== Perbaikan Responsif Layar HP & Tablet ===== */
+html,
+body {
+max-width: 100%;
+overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+/* Pastikan header & isi halaman selalu pas 100% lebar layar HP */
+.top,
+.wrap {
+width: 100%;
+max-width: 100%;
+min-width: 0;
+}
+
+.top {
+padding: .75rem 1rem;
+}
+
+.logo-img {
+height: 44px;
+width: 44px;
+}
+
+.logo-text {
+font-size: 1.4rem;
+}
+
+.wrap {
+padding: 1.2rem .9rem 2.5rem;
+}
+
+/* Tab admin & sub-tab jadi 1 baris yang bisa di-geser kiri-kanan (swipe) */
+.tabs {
+display: flex;
+flex-wrap: nowrap;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+gap: .5rem;
+padding-bottom: .4rem;
+scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+display: none;
+}
+
+.tabs a {
+flex: 0 0 auto;
+white-space: nowrap;
+border-radius: 999px;
+padding: .45rem .95rem;
+font-size: .9rem;
+line-height: 1.25;
+}
+
+/* Tabel admin bisa digeser horizontal tanpa merusak lebar halaman */
+.table {
+display: block;
+width: 100%;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.table th,
+.table td {
+white-space: nowrap;
+}
+}
