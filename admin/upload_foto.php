@@ -210,17 +210,15 @@ function saveResized(string $srcPath, string $mime, string $targetNoExt, int $ma
 
     // watermark VISURA dengan latar gelap semi-transparan
     $wmText = 'VISURA';
-    $font = 5;
+    $font = 4;
     $tw = imagefontwidth($font) * strlen($wmText);
     $th = imagefontheight($font);
-    $padX = 8;
-    $padY = 5;
-    $wx = max(8, $nw - $tw - $padX - 10);
-    $wy = max(8, $nh - $th - $padY - 10);
+    $wx = max(8, $nw - $tw - 12);
+    $wy = max(8, $nh - $th - 10);
     imagealphablending($dst, true);
-    $bg = imagecolorallocatealpha($dst, 0, 0, 0, 60);
-    $fg = imagecolorallocatealpha($dst, 255, 255, 255, 10);
-    imagefilledrectangle($dst, $wx - $padX, $wy - $padY, $wx + $tw + $padX, $wy + $th + $padY, $bg);
+    $shadow = imagecolorallocatealpha($dst, 0, 0, 0, 90);
+    $fg = imagecolorallocatealpha($dst, 255, 255, 255, 50);
+    imagestring($dst, $font, $wx + 1, $wy + 1, $wmText, $shadow);
     imagestring($dst, $font, $wx, $wy, $wmText, $fg);
 
     if ($useWebp) {
