@@ -325,13 +325,16 @@ function fetch_destinations(PDO $pdo, array $f, int $page, int $perPage): array 
 }
 
 function render_card(array $d): void {
-    $u = current_user(); ?>
+    $u = current_user();
+    $isAdmin = is_array($u) && ($u['role'] ?? '') === 'admin'; ?>
     <article class="card">
-        <?php if ($u): ?>
-            <button type="button" class="fav-btn<?= $d['is_fav'] ? ' on' : '' ?>" data-id="<?= (int)$d['id'] ?>"
-                    aria-label="Simpan ke favorit" aria-pressed="<?= $d['is_fav'] ? 'true' : 'false' ?>">♥</button>
-        <?php else: ?>
-            <a class="fav-btn" href="<?= BASE_URL ?>/login.php" title="Masuk untuk menyimpan favorit" aria-label="Masuk untuk menyimpan favorit">♥</a>
+        <?php if (!$isAdmin): ?>
+            <?php if ($u): ?>
+                <button type="button" class="fav-btn<?= $d['is_fav'] ? ' on' : '' ?>" data-id="<?= (int)$d['id'] ?>"
+                        aria-label="Simpan ke favorit" aria-pressed="<?= $d['is_fav'] ? 'true' : 'false' ?>">♥</button>
+            <?php else: ?>
+                <a class="fav-btn" href="<?= BASE_URL ?>/login.php" title="Masuk untuk menyimpan favorit" aria-label="Masuk untuk menyimpan favorit">♥</a>
+            <?php endif; ?>
         <?php endif; ?>
         <a class="card-media" href="<?= BASE_URL ?>/detail.php?slug=<?= e($d['slug']) ?>">
             <?php if ($d['thumb']): ?>

@@ -65,11 +65,10 @@ if ($navUser && $navUser['role'] !== 'admin') {
         <a href="<?= BASE_URL ?>/"<?= $act($cur === 'index.php' && !$onFavPage) ?>>Katalog</a>
         <a href="<?= BASE_URL ?>/gallery.php"<?= $act($cur === 'gallery.php' && !$mine) ?>>Galeri</a>
         <?php if ($navUser): ?>
-            <a href="<?= BASE_URL ?>/?fav=1"<?= $act($cur === 'index.php' && $onFavPage) ?>>Favorit</a>
             <?php if ($navUser['role'] === 'admin'): ?>
                 <a href="<?= BASE_URL ?>/admin/"<?= $act($inAdmin) ?>>Kelola</a>
-            <?php endif; ?>
-            <?php if ($navUser['role'] !== 'admin'): ?>
+            <?php else: ?>
+                <a href="<?= BASE_URL ?>/?fav=1"<?= $act($cur === 'index.php' && $onFavPage) ?>>Favorit</a>
                 <a href="<?= BASE_URL ?>/gallery.php?mine=1"<?= $act($cur === 'gallery.php' && $mine) ?>>Foto saya</a>
             <?php endif; ?>
             <a href="<?= BASE_URL ?>/profile.php"<?= $act($cur === 'profile.php') ?>><?= render_avatar((int)$navUser['id'], $navUser['name'], 'nav-avt') ?>Profil</a>
