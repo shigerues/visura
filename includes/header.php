@@ -61,7 +61,7 @@ if ($navUser && $navUser['role'] !== 'admin') {
         <?php endif; ?>
     </div>
     <button class="nav-toggle" aria-label="Menu" id="nav-toggle">Menu</button>
-    <nav id="nav">
+     <nav id="nav">
         <a href="<?= BASE_URL ?>/"<?= $act($cur === 'index.php' && !$onFavPage) ?>>Katalog</a>
         <a href="<?= BASE_URL ?>/gallery.php"<?= $act($cur === 'gallery.php' && !$mine) ?>>Galeri</a>
         <?php if ($navUser): ?>
@@ -74,6 +74,7 @@ if ($navUser && $navUser['role'] !== 'admin') {
             <?php endif; ?>
             <a href="<?= BASE_URL ?>/profile.php"<?= $act($cur === 'profile.php') ?>><?= render_avatar((int)$navUser['id'], $navUser['name'], 'nav-avt') ?>Profil</a>
             <a class="nav-out" href="<?= BASE_URL ?>/logout.php">Keluar (<?= e($navUser['name']) ?>)</a>
+        <?php else: ?>
             <a href="<?= BASE_URL ?>/login.php"<?= $act($cur === 'login.php') ?>>Masuk</a>
             <a class="btn small-btn" href="<?= BASE_URL ?>/register.php">Daftar</a>
         <?php endif; ?>
