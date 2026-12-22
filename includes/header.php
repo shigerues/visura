@@ -66,6 +66,7 @@ if ($navUser && $navUser['role'] !== 'admin') {
         <a href="<?= BASE_URL ?>/gallery.php"<?= $act($cur === 'gallery.php' && !$mine) ?>>Galeri</a>
         <?php if ($navUser): ?>
             <?php if ($navUser['role'] === 'admin'): ?>
+                <a href="<?= BASE_URL ?>/?fav=1"<?= $act($cur === 'index.php' && $onFavPage) ?>>Favorit wisatawan</a>
                 <a href="<?= BASE_URL ?>/admin/"<?= $act($inAdmin) ?>>Kelola</a>
             <?php else: ?>
                 <a href="<?= BASE_URL ?>/?fav=1"<?= $act($cur === 'index.php' && $onFavPage) ?>>Favorit</a>
@@ -73,7 +74,6 @@ if ($navUser && $navUser['role'] !== 'admin') {
             <?php endif; ?>
             <a href="<?= BASE_URL ?>/profile.php"<?= $act($cur === 'profile.php') ?>><?= render_avatar((int)$navUser['id'], $navUser['name'], 'nav-avt') ?>Profil</a>
             <a class="nav-out" href="<?= BASE_URL ?>/logout.php">Keluar (<?= e($navUser['name']) ?>)</a>
-        <?php else: ?>
             <a href="<?= BASE_URL ?>/login.php"<?= $act($cur === 'login.php') ?>>Masuk</a>
             <a class="btn small-btn" href="<?= BASE_URL ?>/register.php">Daftar</a>
         <?php endif; ?>
