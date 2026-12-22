@@ -412,16 +412,14 @@ function shrink(GdImage $im, int $maxW): GdImage {
     return imagescale($im, min($maxW, imagesx($im)), -1, IMG_BICUBIC);
 }
 function watermark(GdImage $im, string $text = 'VISURA'): void {
-    $font = 5; // font bawaan GD terbesar
+    $font = 4;
     $w = imagefontwidth($font) * strlen($text);
     $h = imagefontheight($font);
-    $padX = 10; $padY = 6;
-    $x = imagesx($im) - $w - $padX - 12;
-    $y = imagesy($im) - $h - $padY - 12;
-    // Latar gelap semi-transparan agar selalu terbaca di foto terang maupun gelap
-    $bg = imagecolorallocatealpha($im, 0, 0, 0, 60);
-    imagefilledrectangle($im, $x - $padX, $y - $padY, $x + $w + $padX, $y + $h + $padY, $bg);
-    imagestring($im, $font, $x, $y, $text, imagecolorallocatealpha($im, 255, 255, 255, 10));
+    $x = imagesx($im) - $w - 12;
+    $y = imagesy($im) - $h - 10;
+    imagealphablending($im, true);
+    imagestring($im, $font, $x + 1, $y + 1, $text, imagecolorallocatealpha($im, 0, 0, 0, 90));
+    imagestring($im, $font, $x, $y, $text, imagecolorallocatealpha($im, 255, 255, 255, 50));
 }
 
 function apply_clahe(GdImage $im, int $tilesX = 8, int $tilesY = 8, float $clipFactor = 2.5): array {
